@@ -39,7 +39,7 @@ source:
     index of consumer sentiment, 1966Q1=100, quarterly-to-irregular from
     1952-11 and monthly from 1978-01. CPILFESL — CPI for all urban consumers,
     all items less food and energy, index 1982-84=100, SA, from 1957-01
-    (BLS). INDPRO — industrial production: total index, 2017=100, SA, from
+    (BLS). INDPRO — industrial production: total index, 2022=100, SA, from
     1919-01 (Board of Governors). M0892AUSM156SNBR — unemployment rate for
     the United States, %, SA, 1929-04 to 1942-06 (NBER Macrohistory,
     chapter 8).
@@ -58,6 +58,12 @@ source:
     federal shutdown stopped BLS publishing — and the builder declares that
     hole exactly, so a second shutdown month fails the refresh for a human
     to look at rather than shipping silently.
+    The Board of Governors' annual revision of 2026-11-24 moved INDPRO's
+    base year from 2017 to 2022 and revised the series. Vintages of this file
+    retrieved before that date are on 2017=100, and later ones on 2022=100
+    until the next change of base: compare levels within one vintage only.
+    The change of base alone leaves growth rates as they were; the revision
+    changes them, mostly from 2023 on.
 
 license:
   name: null
@@ -120,7 +126,7 @@ schema:
     - {name: USREC, dtype: int64, description: "NBER recession indicator, 1 in recession months and 0 otherwise; complete from 1919-01"}
     - {name: UMCSENT, dtype: float64, description: "Michigan consumer sentiment index, 1966Q1=100; empty before 1952-11, sparse (quarterly then irregular) until 1978-01, monthly since; validate() bounds it in [20, 150]"}
     - {name: CPILFESL, dtype: float64, description: "CPI less food and energy, index 1982-84=100, SA; empty before 1957-01 and for 2025-10; validate() bounds it in [20, 1000]"}
-    - {name: INDPRO, dtype: float64, description: "industrial production index, 2017=100, SA; complete from 1919-01; validate() bounds it in [1, 300]"}
+    - {name: INDPRO, dtype: float64, description: "industrial production index, 2022=100, SA; complete from 1919-01; validate() bounds it in [1, 300]"}
     - {name: M0892AUSM156SNBR, dtype: float64, description: "unemployment rate, %, SA, from the NBER Macrohistory database; populated 1929-04 to 1942-06 only; validate() bounds it in [0, 40]"}
   row_count_floor: 1291         # 1919-01 .. 2026-07 in the first vintage;
                                 # grows by one row per month. validate()

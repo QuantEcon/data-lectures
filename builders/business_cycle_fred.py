@@ -13,7 +13,7 @@ the lecture asks for, INDPRO's start) to the newest month FRED carries:
                       reads it from 1978, and validate() treats the earlier
                       gaps as structural
     CPILFESL          CPI less food and energy, index 1982-84=100, from 1957-01
-    INDPRO            industrial production index, 2017=100, from 1919-01
+    INDPRO            industrial production index, 2022=100, from 1919-01
     M0892AUSM156SNBR  unemployment rate 1929-04..1942-06 (NBER Macrohistory),
                       the historical series the lecture splices before UNRATE
 
