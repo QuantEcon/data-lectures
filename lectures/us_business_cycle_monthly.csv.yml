@@ -39,7 +39,7 @@ source:
     index of consumer sentiment, 1966Q1=100, quarterly-to-irregular from
     1952-11 and monthly from 1978-01. CPILFESL — CPI for all urban consumers,
     all items less food and energy, index 1982-84=100, SA, from 1957-01
-    (BLS). INDPRO — industrial production: total index, 2017=100, SA, from
+    (BLS). INDPRO — industrial production: total index, 2022=100, SA, from
     1919-01 (Board of Governors). M0892AUSM156SNBR — unemployment rate for
     the United States, %, SA, 1929-04 to 1942-06 (NBER Macrohistory,
     chapter 8).
@@ -58,6 +58,12 @@ source:
     federal shutdown stopped BLS publishing — and the builder declares that
     hole exactly, so a second shutdown month fails the refresh for a human
     to look at rather than shipping silently.
+    The Board of Governors' annual revision of 2026-11-24 moved INDPRO's
+    base year from 2017 to 2022 and revised the series. Vintages of this file
+    retrieved before that date are on 2017=100, and later ones on 2022=100
+    until the next change of base: compare levels within one vintage only.
+    The change of base alone leaves growth rates as they were; the revision
+    changes them, mostly from 2023 on.
 
 license:
   name: null
@@ -99,18 +105,18 @@ license:
     FRED-derived files, in AGENTS.md, "Licensing and attribution" (2026-09-30).
 
 # Stamped by scripts/snapshots.py on every merged refresh.
-retrieved: 2026-10-05
+retrieved: 2026-12-28
 maintainer: QuantEcon
 
 integrity:
-  sha256: 189e007588c96a001502ac0a14cd45be28a100bd9c46abc7c8bf5adb29d4e79e
+  sha256: f7ef00c0548b45c797b7209747d3ed09b6982c14df14d01a3e967d09d3759574
   upstream:
     # Stamped by scripts/snapshots.py on every merged refresh: a fresh
     # snapshot is `verified` by construction.
     status: verified
-    date: 2026-10-05
+    date: 2026-12-28
     against: builders/business_cycle_fred.py
-    note: "Refreshed 2026-10-05 by the scheduled refresh: these bytes are the builder's validated output from the live source that day, so they are verified by construction. Overlap window 1919-01-01..2026-07-01: 5 of 5192 cells revised, max |change| 0.1297."
+    note: "Refreshed 2026-12-28 by the scheduled refresh: these bytes are the builder's validated output from the live source that day, so they are verified by construction. Overlap window 1919-01-01..2026-09-01: 1292 of 5199 cells revised, max |change| 1.2842."
 
 schema:
   format: csv
@@ -120,14 +126,14 @@ schema:
     - {name: USREC, dtype: int64, description: "NBER recession indicator, 1 in recession months and 0 otherwise; complete from 1919-01"}
     - {name: UMCSENT, dtype: float64, description: "Michigan consumer sentiment index, 1966Q1=100; empty before 1952-11, sparse (quarterly then irregular) until 1978-01, monthly since; validate() bounds it in [20, 150]"}
     - {name: CPILFESL, dtype: float64, description: "CPI less food and energy, index 1982-84=100, SA; empty before 1957-01 and for 2025-10; validate() bounds it in [20, 1000]"}
-    - {name: INDPRO, dtype: float64, description: "industrial production index, 2017=100, SA; complete from 1919-01; validate() bounds it in [1, 300]"}
+    - {name: INDPRO, dtype: float64, description: "industrial production index, 2022=100, SA; complete from 1919-01; validate() bounds it in [1, 300]"}
     - {name: M0892AUSM156SNBR, dtype: float64, description: "unemployment rate, %, SA, from the NBER Macrohistory database; populated 1929-04 to 1942-06 only; validate() bounds it in [0, 40]"}
   row_count_floor: 1291         # 1919-01 .. 2026-07 in the first vintage;
                                 # grows by one row per month. validate()
                                 # asserts the grid and recency (newest month
                                 # at most three months old), not this count.
   # `end` is stamped by scripts/snapshots.py on every refresh.
-  date_range: {start: 1919-01-01, end: 2026-09-01}
+  date_range: {start: 1919-01-01, end: 2026-11-01}
   # Every null is structural — before a series' first observation, in
   # UMCSENT's sparse pre-1978 years, after the historical series' last month,
   # the 2025-10 shutdown hole in UNRATE and CPILFESL, or the newest month for
